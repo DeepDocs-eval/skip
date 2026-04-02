@@ -115,7 +115,7 @@ const service = {
         // Polling interval, in milliseconds
         interval: 5000,
         // data processing into `Entry<K, V>[]` key/values structure
-        conv: (data: Json) => Array.from(data, (v, k) => [k, [v]])
+        conv: (data: Json) => Object.entries(data).map(([k, v]) => [k, [v]]),
       }
     }),
   },

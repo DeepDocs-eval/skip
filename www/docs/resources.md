@@ -56,7 +56,7 @@ class ActiveFriends implements Resource<ResourceInputs> {
 }
 ```
 
-In this setup, the reactive service exposes some routes corresponding to the resource, each expecting an HTTP query parameter `uid`.
+In this setup, the reactive service exposes some routes corresponding to the resource, each expecting a `uid` parameter in the JSON request body.
 When a request is made, the `constructor` is invoked with the given parameters and then `instantiate` is called on the resulting object, extending the shared computation graph (which updates `inputs`) with additional reactive computation, getting the relevant `user` and filtering active users according to whether or not they are friends.
 The eager collection returned by the `instantiate` function is the output served to the client for this request, reactively updating according to any changes to input data: users, groups, friend relationships, etc.
 
